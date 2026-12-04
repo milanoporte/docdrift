@@ -5,14 +5,14 @@ import { CATEGORY_BIT, maskLabel, normalizeCheck, type Category, type DriftCheck
 
 const EXAMPLES = [
   {
-    id: "dd-licenselens-commands-20261204",
-    title: "LicenseLens · documentation vs package.json",
-    note: "Real pair. The README promises npm run build, dev and typecheck; package.json defines all three. Scope: commands only.",
-  },
-  {
     id: "dd-auditkit-fixture-20261204",
     title: "auditkit · fixture with intentional drift",
-    note: "Positive case. The docs promise --baseline, GET /v1/rules and AUDIT_CACHE_DIR; the code implements none of them. Scope: all four classes.",
+    note: "Positive case, evaluated on-chain. The docs promise --baseline, GET /v1/rules and AUDIT_CACHE_DIR; the code implements none of them while keeping the commands it does implement. Scope: all four classes.",
+  },
+  {
+    id: "dd-licenselens-commands-20261204",
+    title: "LicenseLens · documentation vs package.json",
+    note: "Real pair, evaluated on-chain. The README promises npm run build, dev and typecheck; package.json defines all three. Scope: commands only.",
   },
 ] as const;
 
