@@ -25,6 +25,14 @@ function outcomeClass(outcome: string): string {
   return "outcome";
 }
 
+function outcomePhrase(outcome: string): string {
+  if (outcome === "OK") return "documentation in sync";
+  if (outcome === "DRIFT") return "documentation behind code";
+  if (outcome === "UNVERIFIABLE") return "no conclusive answer";
+  if (outcome === "SOURCE_UNAVAILABLE") return "source could not be fetched";
+  return "not evaluated yet";
+}
+
 export default function App() {
   const [checkId, setCheckId] = useState<string>(EXAMPLES[0].id);
   const [state, setState] = useState<LoadState>("idle");
@@ -134,7 +142,9 @@ export default function App() {
 
           <div className="result-title">
             <h3>{check.status === "COMPLETED" ? check.verdict || "No verdict" : "Not evaluated"}</h3>
-            <span className={outcomeClass(check.verdict)}>{check.verdict || check.status}</span>
+            <span className={outcomeClass(check.verdict)}>
+              {check.status === "COMPLETED" ? outcomePhrase(check.verdict || check.canonical_outcome) : outcomePhrase("")}
+            </span>
           </div>
 
           <dl className="result-grid">
